@@ -53,8 +53,9 @@
 | Audited voids | Done | Confirmed by owner |
 | Corrupted storage guard and warning | Done | Confirmed by owner |
 | POS draft persistence | Done | Confirmed by owner |
-| Cash change, menu editor, backup on reset | In Progress | Built and tested in sandbox, local run pending |
+| Cash change, menu editor, backup on reset | Done | Confirmed by owner |
 | Senior/PWD discounts and BIR registration | Open | Ask accountant |
+| CI workflow and Playwright hardening | In Progress | First GitHub Actions run pending |
 | Staff name on voids | Open | Suggested |
 | `Drawer Cash` deduction while `Ordered` | Open | Owner decision |
 | Add-ons limited to drinks | Open | Owner decision |
@@ -64,17 +65,24 @@
 No items are currently Blocked.
 
 ## Changelog (newest first)
-### [2026-12-21] Dashboard Front Page (Status: Partial)
+
+### [2026-12-22] CI and Playwright Hardening (Status: Partial)
+Files: `.github/workflows/ci.yml`, `.gitignore`, `package.json`, `playwright.config.js`, `vitest.config.mjs`, `e2e/{helpers,pos-flow.spec,dtr-export.spec,edge-cases.spec,home.spec}.js`, `src/lib/useDay.js`, `src/app/{menu,report}/page.jsx`
+Summary: Added GitHub Actions CI, HTML and JUnit reports, failure artifacts, headed and UI scripts, test tags and wider browser coverage.
+Tests: 48 unit and 14 Playwright, run 5 times each against a production build in the build sandbox; lint passed.
+Notes / Follow-ups: Confirm the first Actions run, then mark Done. UI mode is for local debugging only.
+
+### [2026-12-21] Dashboard Front Page (Status: Done)
 Files: `src/app/page.jsx`, `page.module.css`, `src/components/AppHeader.module.css`, `e2e/home.spec.js`
 Summary: Replaced the setup check page with a daily dashboard and trimmed the logo's white corners.
 Tests: 10 Playwright passed in the build sandbox.
-Notes / Follow-ups: Confirm locally, then mark Done.
+Notes / Follow-ups: Confirmed working.
 
-### [2026-12-21] V1 Final: Cash Change, Menu Editor, Backup on Reset (Status: Partial)
+### [2026-12-21] V1 Final: Cash Change, Menu Editor, Backup on Reset (Status: Done)
 Files: `src/lib/{storage,calculations}.js`, `src/app/{pos,report}/page.jsx`, `src/app/menu/page.jsx`, `menu.module.css`, `src/components/AppHeader.jsx`, `__tests__/{calculations,storage}.test.js`, `e2e/{pos-flow,dtr-export,edge-cases}.spec.js`
 Summary: Added cash tendered and change, price and sold-out editing, and a timestamped JSON backup before End-of-Day reset.
 Tests: 48 unit and 9 Playwright passed in the build sandbox.
-Notes / Follow-ups: Run locally, then mark Done. The menu editor has no access control. Browsers may block automatic downloads, so the last backup can be downloaded again from the report page.
+Notes / Follow-ups: The menu editor has no access control. Browsers may block automatic downloads, so the last backup can be downloaded again from the report page.
 
 ### [2026-12-21] Voids, Corruption Guard, POS Draft (Status: Done)
 Files: `src/lib/{storage,calculations,useDay}.js`, `src/components/{VoidButton,StorageGuard}.jsx` and their `.module.css`, `src/app/layout.jsx`, `src/app/{pos,purchase-orders,petty-cash,report}/page.jsx`, `pos.module.css`, `po.module.css`, `pettyCash.module.css`, `src/styles/globals.css`, `__tests__/{calculations,storage}.test.js`, `e2e/{pos-flow,dtr-export}.spec.js`
