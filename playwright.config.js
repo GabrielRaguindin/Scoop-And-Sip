@@ -1,3 +1,5 @@
+try { process.loadEnvFile('.env.local'); } catch { }
+
 import { defineConfig, devices } from '@playwright/test';
 
 const CI = !!process.env.CI;
@@ -7,6 +9,7 @@ export default defineConfig({
   outputDir: 'test-results',
   forbidOnly: CI,
   retries: CI ? 1 : 0,
+  globalSetup: './e2e/global-setup.js',
   workers: 1, // one server, predictable timing
   reporter: [
     ['list'],
@@ -18,6 +21,7 @@ export default defineConfig({
     baseURL: 'http://localhost:3000',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    storageState: 'e2e/.auth/user.json',
     video: 'retain-on-failure',
     launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined },
   },
