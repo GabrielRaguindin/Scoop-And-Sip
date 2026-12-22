@@ -65,11 +65,17 @@
 No items are currently Blocked.
 
 ## Changelog (newest first)
-### [2026-12-22] V2 Module 1: Cloud and Database Foundation (Status: Partial)
+### [2026-12-22] V2 Module 2: Auth, Signup and Sessions (Status: Partial)
+Files: `db/migrations/002_auth.sql`, `src/lib/server/*`, `src/app/api/{auth,me}`, `src/app/{login,signup}`, `src/proxy.js`, `src/components/{AuthForm,AppHeader}.jsx`, `AppHeader.module.css`, `scripts/reset-password.js`, `__tests__`, `e2e/{auth.spec,global-setup}.js`, `playwright.config.js`, `package.json`, `.env.example`, `.gitignore`, `.github/workflows/ci.yml`
+Summary: Added owner signup, login and logout, hashed database sessions, login rate limits and a guard on the five work pages.
+Tests: 40 unit and 8 Playwright passed in a sandbox with stub pages. Full suite not yet run.
+Notes / Follow-ups: Records are still in localStorage and shared by anyone who signs in on that device. Offline reload is untested; run that check next. Roles and invites not started.
+
+### [2026-12-22] V2 Module 1: Cloud and Database Foundation (Status: Done)
 Files: `src/lib/db.js`, `db/migrations/001_init.sql`, `scripts/migrate.js`, `src/app/api/health/route.js`, `.env.example`, `.gitignore`, `package.json`, `__tests__/{db,migrate,health,testDb}.test.js`, `__tests__/helpers/testDb.js`, `e2e/health.spec.js`
 Summary: Added pooled Postgres access, an idempotent migration runner, the workspaces table and a health check.
 Tests: 15 new unit and 1 Playwright passed in a sandbox with a stub app. V1 suite not yet run.
-Notes / Follow-ups: Run the full suite locally, remove duplicate starter files, deploy the pilot. Module 2 not started.
+Notes / CI database added, pilot deployed. Module 2 not started.
 
 ### [2026-12-22] CI and Playwright Hardening (Status: Partial)
 Files: `.github/workflows/ci.yml`, `.gitignore`, `package.json`, `playwright.config.js`, `vitest.config.mjs`, `e2e/{helpers,pos-flow.spec,dtr-export.spec,edge-cases.spec,home.spec}.js`, `src/lib/useDay.js`, `src/app/{menu,report}/page.jsx`

@@ -14,7 +14,8 @@
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:report": "playwright show-report",
-    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.js"
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.js",
+    "auth:reset-password": "node --env-file-if-exists=.env.local scripts/reset-password.js"
   },
   "dependencies": {
     "@vercel/functions": "^4.0.7",

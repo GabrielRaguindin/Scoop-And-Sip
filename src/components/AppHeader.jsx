@@ -1,4 +1,5 @@
 'use client';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -8,6 +9,30 @@ const LINKS = [['/pos', 'POS'], ['/purchase-orders', 'Purchase orders'], ['/pett
 
 export default function AppHeader() {
   const path = usePathname();
+  const [user, setUser] = useState(); // undefined: unknown, null: signed out
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let current = true;
+    fetch('/api/me')
+      .then(async (res) => {
+        if (res.ok) { const me = await res.json(); if (current) setUser(me); }
+        else if (res.status === 401 && current) setUser(null);
+      })
+      .catch(() => {}); // offline: leave the header as it is
+    return () => { current = false; };
+  }, [path]);
+
+  async function logout() {
+    try {
+      const res = await fetch('/api/auth/logout', { method: 'POST' });
+      if (!res.ok) throw new Error();
+      window.location.assign('/login');
+    } catch {
+      setError('Log out failed. Check your connection.');
+    }
+  }
+
   return (
     <header className={styles.header}>
       <Link href="/" className={styles.brand}>
@@ -19,6 +44,11 @@ export default function AppHeader() {
           <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>{label}</Link>
         ))}
       </nav>
+      <div className={styles.account}>
+        {user && <><span>{user.name}</span><button onClick={logout}>Log out</button></>}
+        {user === null && <Link href="/login">Sign in</Link>}
+        {error && <span role="alert">{error}</span>}
+      </div>
     </header>
   );
 }

@@ -1,0 +1,4 @@
+.page { max-width: 420px; margin: 0 auto; padding: var(--space-4) var(--space-3); display: grid; gap: var(--space-3); }
+.form { display: grid; gap: var(--space-3); }
+.form label { display: flex; flex-direction: column; font-weight: 700; }
+.error { color: var(--color-danger); min-height: 1.5rem; }
