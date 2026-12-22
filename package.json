@@ -13,10 +13,13 @@
     "test:e2e:smoke": "playwright test --grep @smoke",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:report": "playwright show-report"
+    "test:e2e:report": "playwright show-report",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.js"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.7",
     "next": "16.5.3",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
@@ -25,5 +28,6 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "vitest": "^3.2.7"
-  }
+  },
+  "type": "module"
 }
