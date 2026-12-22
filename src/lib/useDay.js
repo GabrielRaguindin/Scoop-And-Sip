@@ -9,6 +9,8 @@ export function useDay() {
     try { setDay(loadDay()); } catch { setDay(null); window.dispatchEvent(new Event('sns-corrupt')); }
   }, []);
   useEffect(() => {
+    // localStorage is browser-only, so read it after mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     reload();
     window.addEventListener('storage', reload); // changes from other tabs
     return () => window.removeEventListener('storage', reload);

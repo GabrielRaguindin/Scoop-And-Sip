@@ -8,6 +8,8 @@ export default function MenuPage() {
   const [message, setMessage] = useState('');
   const [version, setVersion] = useState(0); // restores inputs after a rejected edit or reset
 
+  // localStorage is browser-only, so read it after mount.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMenu(loadMenu()), []);
 
   function save(item, changes, done) {

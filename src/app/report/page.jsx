@@ -31,6 +31,8 @@ export default function ReportPage() {
   const [version, setVersion] = useState(0); // remounts inputs after import or reset
 
   const [backup, setBackup] = useState(null);
+  // localStorage is browser-only, so read it after mount.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setBackup(loadLastBackup()), []);
 
   if (!day) return <main className={s.page}>Loading…</main>;
