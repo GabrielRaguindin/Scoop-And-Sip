@@ -1,0 +1,12 @@
+/* No fixed paper size: A4 or Letter is chosen in the print dialog. */
+@page { margin: 12mm; }
+@media print {
+  body { background: #fff; font-size: 10pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body > header, .no-print, nextjs-portal { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  article { padding: 0 !important; overflow: visible !important; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  th, td { padding: 3px 4px !important; overflow-wrap: anywhere; }
+}

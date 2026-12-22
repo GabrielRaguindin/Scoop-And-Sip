@@ -1,0 +1,6 @@
+.page { max-width: 1000px; margin: 0 auto; padding: var(--space-3); }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--space-3); align-items: end; margin-top: var(--space-3); }
+.form label { display: flex; flex-direction: column; font-weight: 700; }
+.error { color: var(--color-danger); min-height: 1.5rem; }
+.scroll { overflow-x: auto; }
+.voided td:not(:last-child) { text-decoration: line-through; }

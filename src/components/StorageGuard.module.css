@@ -1,0 +1,1 @@
+.banner { display: grid; gap: var(--space-3); justify-items: start; max-width: 640px; margin: var(--space-4) auto; padding: var(--space-4); border: 3px solid var(--color-danger); border-radius: var(--radius); background: var(--color-surface); }

@@ -1,0 +1,5 @@
+.page { composes: page from '../purchase-orders/po.module.css'; }
+.form { composes: form from '../purchase-orders/po.module.css'; }
+.error { composes: error from '../purchase-orders/po.module.css'; }
+.scroll { composes: scroll from '../purchase-orders/po.module.css'; }
+.voided { composes: voided from '../purchase-orders/po.module.css'; }

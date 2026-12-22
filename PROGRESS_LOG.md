@@ -1,0 +1,107 @@
+# Scoop and Sip: Progress Log
+
+## Project Snapshot
+
+- **Stack:** Next.js App Router, JavaScript only (`*.js` / `*.jsx`, no TypeScript). Handwritten CSS Modules (`*.module.css`, no Tailwind).
+- **Tests:** Vitest unit tests, Playwright E2E.
+- **Persistence:** `localStorage` holds the active day. Downloaded PDFs are the permanent archive. No backend, database or auth.
+- **Scope (V1):** POS, Purchase Orders, Petty Cash, printable A4/Letter Daily Transaction Record (DTR), JSON/CSV backup and restore, End-of-Day reset.
+- **Expected Ending Cash:** `Opening Fund + Cash Sales - Cash Petty Cash - Cash POs`
+  - Cash Petty Cash is cash-out minus cash-in.
+  - Cash POs are all `Drawer Cash` orders, `Ordered` or `Received`.
+  - Voided entries are excluded.
+- **Over/Short:** `Actual Counted Cash - Expected Ending Cash`
+
+### `localStorage` caveats
+
+- Data exists only in one browser on one device.
+- Clearing site data removes it. Incognito discards it when closed.
+- Recovery copies and POS drafts share the same storage, so export files for real backups.
+
+### Branding
+
+| Token | Hex |
+|---|---|
+| Primary (brown) | `#6B4E3D` |
+| Secondary (Sage Green) | `#9AA684` |
+| Background (Warm Cream) | `#F9F6EA` |
+| Accent | `#D97B52` |
+
+- These are the official colors. They replace the earlier `#6B3E1E` and `#E59A6B`.
+- Logo: circular emblem, kept flat, unwarped and un-recolored. The app uses `public/SnSlogo.jpg` (the context docs call it `image_b70858.jpg`).
+
+### Menu seed
+
+`src/lib/menuSeed.js` (PHP, from `MENU_SEED.md`): rice meals, sandwiches, waffles, pasta, snacks, milk tea, frappes, matcha series, coffee frappes, iced lattes, iced coffees, hot coffee, hot choco, floats and ice cream, add-ons.
+
+**Board discrepancies to confirm**
+
+- Waffles header is printed `Wafflo Waffles`.
+- `CARAMEL MACHIATO` spelling, and `WHITE MACHACCINO` versus `Mochaccino`.
+- `Tapioca Pearl` is ₱10 while other add-ons are ₱15.
+- Fries have both Regular/Overload and 2-3 person group items.
+
+## Phase & Triage Status
+
+| Item | Status | Note |
+|---|---|---|
+| Storage, calculations, menu seed, unit tests | Done | |
+| Next.js setup on Windows | Done | |
+| POS, Purchase Orders, Petty Cash pages | Done | |
+| DTR report, backups, reset, Playwright | Done | |
+| Review and regression fixes | Done | Included again in patch 5 |
+| Audited voids | Done | Confirmed by owner |
+| Corrupted storage guard and warning | Done | Confirmed by owner |
+| POS draft persistence | Done | Confirmed by owner |
+| Cash change, menu editor, backup on reset | In Progress | Built and tested in sandbox, local run pending |
+| Senior/PWD discounts and BIR registration | Open | Ask accountant |
+| Staff name on voids | Open | Suggested |
+| `Drawer Cash` deduction while `Ordered` | Open | Owner decision |
+| Add-ons limited to drinks | Open | Owner decision |
+| Menu discrepancies | Open | Owner confirmation |
+| Letter and Nunito print check, browser restore test, full practice day | Open | Verification |
+
+No items are currently Blocked.
+
+## Changelog (newest first)
+### [2026-12-21] Dashboard Front Page (Status: Partial)
+Files: `src/app/page.jsx`, `page.module.css`, `src/components/AppHeader.module.css`, `e2e/home.spec.js`
+Summary: Replaced the setup check page with a daily dashboard and trimmed the logo's white corners.
+Tests: 10 Playwright passed in the build sandbox.
+Notes / Follow-ups: Confirm locally, then mark Done.
+
+### [2026-12-21] V1 Final: Cash Change, Menu Editor, Backup on Reset (Status: Partial)
+Files: `src/lib/{storage,calculations}.js`, `src/app/{pos,report}/page.jsx`, `src/app/menu/page.jsx`, `menu.module.css`, `src/components/AppHeader.jsx`, `__tests__/{calculations,storage}.test.js`, `e2e/{pos-flow,dtr-export,edge-cases}.spec.js`
+Summary: Added cash tendered and change, price and sold-out editing, and a timestamped JSON backup before End-of-Day reset.
+Tests: 48 unit and 9 Playwright passed in the build sandbox.
+Notes / Follow-ups: Run locally, then mark Done. The menu editor has no access control. Browsers may block automatic downloads, so the last backup can be downloaded again from the report page.
+
+### [2026-12-21] Voids, Corruption Guard, POS Draft (Status: Done)
+Files: `src/lib/{storage,calculations,useDay}.js`, `src/components/{VoidButton,StorageGuard}.jsx` and their `.module.css`, `src/app/layout.jsx`, `src/app/{pos,purchase-orders,petty-cash,report}/page.jsx`, `pos.module.css`, `po.module.css`, `pettyCash.module.css`, `src/styles/globals.css`, `__tests__/{calculations,storage}.test.js`, `e2e/{pos-flow,dtr-export}.spec.js`
+Summary: Added audited voids, a damaged-data warning with recovery actions, and saved POS drafts with an order note. Applied the official colors.
+Tests: 38 unit and 7 Playwright passed in the build sandbox.
+Notes / Follow-ups: Confirmed working. Voids do not record who made them. Reset removes voided entries but keeps an unfinished draft.
+
+### [2026-12-21] Review and Regression Fixes (Status: Done)
+Files: `src/lib/{calculations,storage}.js`, `src/app/{pos,purchase-orders,report}/page.jsx`, `__tests__/*.test.js`, `e2e/edge-cases.spec.js`
+Summary: Fixed unvalidated backup imports, add-to-order over plain `http`, reset staying unlocked after new sales, and PO rounding. Also clamped negative cash, ignored blank dates and kept signatures with reconciliation.
+Tests: 26 unit and 5 Playwright passed in the build sandbox.
+Notes / Follow-ups: Triage items above came out of this review.
+
+### [2026-12-21] DTR Report, Backups, Reset (Status: Done)
+Files: `src/app/report/page.jsx`, `report.module.css`, `src/styles/print.css`, `src/lib/storage.js`, `src/components/AppHeader.jsx`, `__tests__/storage.test.js`, `e2e/{pos-flow,dtr-export}.spec.js`, `playwright.config.js`, `vitest.config.mjs`
+Summary: Added the printable DTR, JSON/CSV export and import, and guarded End-of-Day reset.
+Tests: 21 unit and 3 Playwright passed in the build sandbox. Confirmed working locally.
+Notes / Follow-ups: The app cannot verify that a PDF was actually saved.
+
+### [2026-12-21] POS, Purchase Orders, Petty Cash (Status: Done)
+Files: `src/app/{pos,purchase-orders,petty-cash}/page.jsx` and modules, `src/components/AppHeader.jsx`, `AppHeader.module.css`, `src/lib/{storage,useDay}.js`, `src/app/layout.jsx`, `src/styles/globals.css`, `__tests__/storage.test.js`
+Summary: Built the three daily-operation pages with a shared logo header.
+Tests: 17 unit passed and production build compiled in the sandbox.
+Notes / Follow-ups: `GCash` and `Maya` are separate tags.
+
+### [2026-12-21] Foundation (Status: Done)
+Files: `src/styles/globals.css`, `src/lib/{menuSeed,storage,calculations}.js`, `__tests__/{calculations,storage}.test.js`
+Summary: Set up color tokens, menu seed, storage helpers and cash math.
+Tests: 15 unit passed in the build sandbox.
+Notes / Follow-ups: Menu discrepancies flagged in `note` fields.
