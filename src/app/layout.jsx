@@ -1,5 +1,6 @@
 import { Nunito } from 'next/font/google';
 import AppHeader from '@/components/AppHeader';
+import ServiceWorker from '@/components/ServiceWorker';
 import StorageGuard from '@/components/StorageGuard';
 import '@/styles/globals.css';
 
@@ -10,6 +11,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={nunito.className}>
+        <ServiceWorker />
         <AppHeader />
         <StorageGuard>{children}</StorageGuard>
       </body>
