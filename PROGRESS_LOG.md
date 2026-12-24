@@ -65,6 +65,12 @@
 No items are currently Blocked.
 
 ## Changelog (newest first)
+### [2026-12-23] V2 Offline Spike: Work Pages Reload Offline (Status: Done)
+Files: `public/sw.js`, `src/components/ServiceWorker.jsx`, `src/app/manifest.js`, `src/app/layout.jsx`, `e2e/offline.spec.js`
+Summary: Added a service worker that keeps the five work pages and their assets available offline. API and sign-in responses are not cached.
+Tests: 12 Playwright passed on a production build in a sandbox with stub pages. Full suite not yet run.
+Notes / Follow-ups: Run the laptop and tablet checklist. No sync queue yet. Module 3 not started.
+
 ### [2026-12-22] V2 Module 2: Auth, Signup and Sessions (Status: Done)
 Files: `db/migrations/002_auth.sql`, `src/lib/server/*`, `src/app/api/{auth,me}`, `src/app/{login,signup}`, `src/proxy.js`, `src/components/{AuthForm,AppHeader}.jsx`, `AppHeader.module.css`, `scripts/reset-password.js`, `__tests__`, `e2e/{auth.spec,global-setup}.js`, `playwright.config.js`, `package.json`, `.env.example`, `.gitignore`, `.github/workflows/ci.yml`
 Summary: Added owner signup, login and logout, hashed database sessions, login rate limits and a guard on the five work pages.
