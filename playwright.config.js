@@ -10,6 +10,7 @@ export default defineConfig({
   forbidOnly: CI,
   retries: CI ? 1 : 0,
   globalSetup: './e2e/global-setup.js',
+  globalTeardown: './e2e/global-teardown.js',
   workers: 1, // one server, predictable timing
   reporter: [
     ['list'],

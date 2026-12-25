@@ -95,7 +95,7 @@ describe.skipIf(!testDbUrl)('auth', () => {
     const { GET } = await import('../src/app/api/me/route.js');
     const token = await createSession(db.pool, await newOwner());
     const ok = await GET(withCookie(token));
-    expect(await ok.json()).toEqual({ name: 'Ana', email: 'owner@example.com', role: 'owner', workspaceName: 'Scoop and Sip' });
+    expect(await ok.json()).toEqual({ userId: expect.any(String), name: 'Ana', email: 'owner@example.com', role: 'owner', workspaceName: 'Scoop and Sip' });
     expect((await GET(withCookie('forged'))).status).toBe(401);
   });
   it('password recovery changes the password and ends sessions', async () => {

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { updateDay, archiveAndReset, loadLastBackup, exportJSON, exportCSV, importJSON, importCSV } from '@/lib/storage';
 import { summarizeDay, saleTotal, poTotal, isActive } from '@/lib/calculations';
 import { useDay, money, when } from '@/lib/useDay';
+import { useCan } from '@/lib/useCan';
 import s from './report.module.css';
 import '@/styles/print.css';
 
@@ -26,6 +27,7 @@ function Table({ title, head, rows }) {
 
 export default function ReportPage() {
   const [day, reload] = useDay();
+  const allowed = useCan();
   const [message, setMessage] = useState('');
   const [savedCopy, setSavedCopy] = useState(''); // records as they were when ticked
   const [version, setVersion] = useState(0); // remounts inputs after import or reset
@@ -115,11 +117,11 @@ export default function ReportPage() {
         </div>
         <div className={s.actions}>
           <button onClick={print}>Save as PDF / Print</button>
-          <button onClick={() => download(exportJSON(day), fileName('json'), 'application/json')}>Export JSON</button>
-          <button onClick={() => download('\uFEFF' + exportCSV(day), fileName('csv'), 'text/csv')}>Export CSV</button>
-          <label>Import backup<input type="file" accept=".json,.csv" onChange={restore} /></label>
+          <button disabled={!allowed('exportData')} onClick={() => download(exportJSON(day), fileName('json'), 'application/json')}>Export JSON</button>
+          <button disabled={!allowed('exportData')} onClick={() => download('\uFEFF' + exportCSV(day), fileName('csv'), 'text/csv')}>Export CSV</button>
+          <label>Import backup<input disabled={!allowed('restoreData')} type="file" accept=".json,.csv" onChange={restore} /></label>
         </div>
-        <fieldset className={s.reset}>
+        <fieldset disabled={!allowed('closeDay')} className={s.reset}>
           <legend>End of day</legend>
           <p>Save the PDF first. Reset permanently clears today’s records from this browser.</p>
           <label><input type="checkbox" checked={saved} onChange={(e) => setSavedCopy(e.target.checked ? exportJSON(day) : '')} /> I saved the DTR PDF and checked that it opens</label>
@@ -129,8 +131,8 @@ export default function ReportPage() {
         {backup && (
           <div className={s.actions}>
             <span>{backup.name}</span>
-            <button onClick={() => download(backup.json, backup.name, 'application/json')}>Download last backup</button>
-            <button onClick={copyBackup}>Copy backup text</button>
+            <button disabled={!allowed('exportData')} onClick={() => download(backup.json, backup.name, 'application/json')}>Download last backup</button>
+            <button disabled={!allowed('exportData')} onClick={copyBackup}>Copy backup text</button>
           </div>
         )}
       </div>
@@ -174,7 +176,7 @@ export default function ReportPage() {
         ])} />
 
         <Table title="Voided entries" head={['Entry', 'Type', 'Amount', 'Reason', 'Voided at']} rows={voided.map(([type, r, amount]) => [
-          r.id, r.id, type, amount, r.voidReason, when(r.voidedAt),
+          r.id, r.id, type, amount, r.voidedBy ? `${r.voidReason} (${r.voidedBy.name})` : r.voidReason, when(r.voidedAt),
         ])} />
 
         <div className={s.keep}>

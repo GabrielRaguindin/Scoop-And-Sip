@@ -1,11 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { loadMenu, saveOverride, resetMenu } from '@/lib/storage';
+import { useCan } from '@/lib/useCan';
 import s from './menu.module.css';
 
 export default function MenuPage() {
   const [menu, setMenu] = useState({ items: [], damaged: false });
   const [message, setMessage] = useState('');
+  const allowed = useCan();
   const [version, setVersion] = useState(0); // restores inputs after a rejected edit or reset
 
   // localStorage is browser-only, so read it after mount.
@@ -39,17 +41,17 @@ export default function MenuPage() {
               <span className={s.name}>{item.name}</span>
               {Object.entries(item.prices).map(([size, price]) => (
                 <label key={size}>{size === 'default' ? '₱' : `${size} ₱`}
-                  <input type="number" min="1" step="0.01" defaultValue={price} aria-label={`Price: ${item.name} ${size}`}
+                  <input disabled={!allowed('changePrice')} type="number" min="1" step="0.01" defaultValue={price} aria-label={`Price: ${item.name} ${size}`}
                     onBlur={(e) => Number(e.target.value) !== price && save(item, { prices: { [size]: Number(e.target.value) } }, `${item.name} price saved`)} />
                 </label>
               ))}
-              <label><input type="checkbox" checked={item.soldOut} aria-label={`Sold out: ${item.name}`}
+              <label><input disabled={!allowed('toggleSoldOut')} type="checkbox" checked={item.soldOut} aria-label={`Sold out: ${item.name}`}
                 onChange={(e) => save(item, { soldOut: e.target.checked }, `${item.name} updated`)} /> Sold out</label>
             </div>
           ))}
         </section>
       ))}
-      <button onClick={reset}>Reset menu to original</button>
+      <button disabled={!allowed('changePrice')} onClick={reset}>Reset menu to original</button>
     </main>
   );
 }
