@@ -7,8 +7,8 @@ export async function GET(request) {
   try {
     const user = await requireUser(request);
     if (!user) return fail(401, 'Not signed in');
-    const { name, email, role, workspaceName } = user;
-    return json({ name, email, role, workspaceName });
+    const { userId, name, email, role, workspaceName } = user;
+    return json({ userId, name, email, role, workspaceName });
   } catch (error) {
     console.error('Session check failed:', error.code ?? error.name);
     return fail(503, 'Cannot check your session');

@@ -1,5 +1,6 @@
 import { MENU_SEED } from './menuSeed.js';
 import { changeDue, saleTotal } from './calculations.js';
+import { assertAllowed, stamp } from './currentUser.js';
 // localStorage caveats: data lives in one browser on one device. Clearing site data
 // erases it, and Incognito discards it on close. Export the PDF/JSON before reset.
 export const STORAGE_KEY = 'scoopAndSip:activeDay';
@@ -61,6 +62,7 @@ export function addRecord(list, data, store = browserStore()) {
     ...data,
     id: `${PREFIX[list]}-${now.getTime().toString(36)}-${Math.random().toString(36).slice(2, 6)}`.replace(/-(.*)/, (m) => m.toUpperCase()),
     timestamp: now.toISOString(),
+    ...stamp('createdBy', store),
   };
   if (list === 'sales' && record.paymentMethod === 'Cash' && record.cashTendered !== undefined) {
     record.changeDue = changeDue(saleTotal(record), record.cashTendered);
@@ -98,10 +100,11 @@ export function resetDay({ confirm } = {}, store = browserStore()) {
 }
 
 export function voidRecord(list, id, reason, store = browserStore()) {
+  assertAllowed('void', store);
   const voidReason = String(reason ?? '').trim();
   if (!voidReason) throw new Error('A void reason is required');
   const previousStatus = loadDay(store)[list]?.find((r) => r.id === id)?.status ?? null;
-  return updateRecord(list, id, { status: 'voided', previousStatus, voidReason, voidedAt: new Date().toISOString() }, store);
+  return updateRecord(list, id, { status: 'voided', previousStatus, voidReason, voidedAt: new Date().toISOString(), ...stamp('voidedBy', store) }, store);
 }
 
 // Unfinished POS order, kept apart from completed sales.
@@ -131,6 +134,7 @@ export function clearDraft(store = browserStore()) {
 export const exportJSON = (day) => JSON.stringify(day, null, 2);
 
 export function importJSON(json, store = browserStore()) {
+  assertAllowed('restoreData', store);
   let day;
   try { day = JSON.parse(json); } catch { throw new Error('Invalid backup: not JSON'); }
   const { menuOverrides, ...records } = day ?? {};
@@ -216,6 +220,8 @@ export function loadMenu(store = browserStore()) {
 }
 
 export function saveOverride(id, changes, store = browserStore()) {
+  if (changes.prices) assertAllowed('changePrice', store);
+  if ('soldOut' in changes) assertAllowed('toggleSoldOut', store);
   if (changes.prices && !Object.values(changes.prices).every(validPrice)) throw new Error('Enter a price above zero');
   const { overrides } = readOverrides(store);
   const current = overrides[id] ?? {};
@@ -224,6 +230,7 @@ export function saveOverride(id, changes, store = browserStore()) {
 }
 
 export function resetMenu({ confirm } = {}, store = browserStore()) {
+  assertAllowed('changePrice', store);
   if (confirm !== true) return false;
   try { store.removeItem(MENU_KEY); return true; } catch { return false; }
 }
@@ -232,6 +239,7 @@ const pad = (n) => String(n).padStart(2, '0');
 
 // Stores a copy first, so a blocked download does not lose the day.
 export function archiveAndReset({ confirm } = {}, store = browserStore(), now = new Date()) {
+  assertAllowed('closeDay', store);
   if (confirm !== true) return null;
   const backup = {
     name: `scoop-and-sip-backup-${localDate(now)}-${pad(now.getHours())}${pad(now.getMinutes())}.json`,

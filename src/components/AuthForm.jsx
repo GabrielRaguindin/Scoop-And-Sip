@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from 'react';
 const PAGES = ['/pos', '/purchase-orders', '/petty-cash', '/menu', '/report'];
 const noop = () => () => {};
 
-export default function AuthForm({ action, title, button, fields, styles: s, children }) {
+export default function AuthForm({ action, title, button, fields, extra, styles: s, children }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   // False until the page is interactive, so the form cannot submit natively.
@@ -18,7 +18,7 @@ export default function AuthForm({ action, title, button, fields, styles: s, chi
       const res = await fetch(action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))),
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(event.currentTarget)), ...extra }),
       });
       if (res.ok) {
         const next = new URLSearchParams(window.location.search).get('next');

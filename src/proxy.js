@@ -10,5 +10,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/pos/:path*', '/purchase-orders/:path*', '/petty-cash/:path*', '/menu/:path*', '/report/:path*'],
+  matcher: ['/pos/:path*', '/purchase-orders/:path*', '/petty-cash/:path*', '/menu/:path*', '/report/:path*', '/staff/:path*'],
 };

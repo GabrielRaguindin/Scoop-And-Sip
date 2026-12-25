@@ -1,4 +1,5 @@
 import { Nunito } from 'next/font/google';
+import { Suspense } from 'react';
 import AppHeader from '@/components/AppHeader';
 import ServiceWorker from '@/components/ServiceWorker';
 import StorageGuard from '@/components/StorageGuard';
@@ -12,7 +13,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={nunito.className}>
         <ServiceWorker />
-        <AppHeader />
+        <Suspense><AppHeader /></Suspense>
         <StorageGuard>{children}</StorageGuard>
       </body>
     </html>

@@ -1,12 +1,14 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { loadDay, importJSON, importCSV, resetDay } from '@/lib/storage';
+import { useCan } from '@/lib/useCan';
 import s from './StorageGuard.module.css';
 
 // Replaces the page with a warning while the stored day cannot be read.
 export default function StorageGuard({ children }) {
   const [damage, setDamage] = useState(null);
   const [message, setMessage] = useState('');
+  const allowed = useCan();
 
   useEffect(() => {
     const check = () => { try { loadDay(); setDamage(null); } catch (e) { setDamage(e); } };
@@ -46,9 +48,9 @@ export default function StorageGuard({ children }) {
         <h1>Today’s data is damaged or unreadable</h1>
         <p>Nothing has been cleared. Stop recording, export the raw backup and tell your manager.</p>
       </div>
-      <button disabled={damage.raw === null} onClick={download}>Export raw backup</button>
-      <label>Restore from backup file<input type="file" accept=".json,.csv" onChange={restore} /></label>
-      <button onClick={reset}>Reset day</button>
+      <button disabled={damage.raw === null || !allowed('exportData')} onClick={download}>Export raw backup</button>
+      <label>Restore from backup file<input disabled={!allowed('restoreData')} type="file" accept=".json,.csv" onChange={restore} /></label>
+      <button disabled={!allowed('closeDay')} onClick={reset}>Reset day</button>
       <p role="status">{message}</p>
     </main>
   );
