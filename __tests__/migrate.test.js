@@ -22,7 +22,7 @@ describe.skipIf(!testDbUrl)('migrate()', () => {
   afterEach(() => run(testDbUrl, `DROP DATABASE ${name} WITH (FORCE)`));
 
   it('creates workspaces with the Manila default', async () => {
-    expect(await migrate(url)).toEqual(['001_init.sql', '002_auth.sql', '003_invites.sql']);
+    expect(await migrate(url)).toEqual(['001_init.sql', '002_auth.sql', '003_invites.sql', '004_records.sql']);
     const [row] = await run(url, "INSERT INTO workspaces (name) VALUES ('Scoop and Sip') RETURNING *");
     expect(row).toMatchObject({ name: 'Scoop and Sip', timezone: 'Asia/Manila' });
     expect(row.id).toBeTruthy();
@@ -36,7 +36,7 @@ describe.skipIf(!testDbUrl)('migrate()', () => {
   });
   it('applies once when two runs overlap', async () => {
     const results = await Promise.all([migrate(url), migrate(url)]);
-    expect(results.flat()).toEqual(['001_init.sql', '002_auth.sql', '003_invites.sql']);
+    expect(results.flat()).toEqual(['001_init.sql', '002_auth.sql', '003_invites.sql', '004_records.sql']);
   });
   it('leaves nothing behind from a failing file', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'mig-'));
