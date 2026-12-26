@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "businessDate": "2026-12-20",
+  "preparedBy": "TEST",
+  "shift": "AM",
+  "openingFund": 1000,
+  "actualCash": 850,
+  "sales": [
+    {
+      "paymentMethod": "Cash",
+      "items": [
+        {
+          "menuId": "rice-meals-shanghai-rice",
+          "name": "Shanghai Rice",
+          "category": "Rice Meals",
+          "size": "default",
+          "qty": 1,
+          "unitPrice": 89,
+          "addOns": []
+        }
+      ],
+      "note": "",
+      "id": "TXN-TEST0001-AAAA",
+      "timestamp": "2026-12-20T01:00:00.000Z",
+      "cashTendered": 100,
+      "changeDue": 11
+    },
+    {
+      "paymentMethod": "GCash",
+      "items": [
+        {
+          "menuId": "milk-tea-okinawa",
+          "name": "Okinawa",
+          "category": "Milk Tea",
+          "size": "22oz",
+          "qty": 2,
+          "unitPrice": 78,
+          "addOns": [
+            {
+              "name": "Tapioca Pearl",
+              "price": 10
+            }
+          ]
+        }
+      ],
+      "note": "",
+      "id": "TXN-TEST0002-BBBB",
+      "timestamp": "2026-12-20T02:00:00.000Z"
+    },
+    {
+      "paymentMethod": "Cash",
+      "items": [
+        {
+          "menuId": "sandwiches-regular-burger",
+          "name": "Regular Burger",
+          "category": "Sandwiches",
+          "size": "default",
+          "qty": 1,
+          "unitPrice": 99,
+          "addOns": []
+        }
+      ],
+      "note": "",
+      "id": "TXN-TEST0003-CCCC",
+      "timestamp": "2026-12-20T03:00:00.000Z",
+      "cashTendered": 99,
+      "changeDue": 0,
+      "status": "voided",
+      "previousStatus": null,
+      "voidReason": "wrong item",
+      "voidedAt": "2026-12-20T03:30:00.000Z"
+    }
+  ],
+  "purchaseOrders": [
+    {
+      "supplier": "Ice Co",
+      "item": "Ice",
+      "qty": 2,
+      "unitCost": 100,
+      "paymentSource": "Drawer Cash",
+      "status": "Received",
+      "id": "PO-TEST0001-AAAA",
+      "timestamp": "2026-12-20T04:00:00.000Z"
+    },
+    {
+      "supplier": "Cup Co",
+      "item": "Cups",
+      "qty": 1,
+      "unitCost": 500,
+      "paymentSource": "Owner/Bank Transfer",
+      "status": "Ordered",
+      "id": "PO-TEST0002-BBBB",
+      "timestamp": "2026-12-20T04:05:00.000Z"
+    }
+  ],
+  "pettyCash": [
+    {
+      "type": "out",
+      "amount": 50,
+      "reason": "Napkins",
+      "staff": "TEST",
+      "id": "PC-TEST0001-AAAA",
+      "timestamp": "2026-12-20T05:00:00.000Z"
+    },
+    {
+      "type": "in",
+      "amount": 20,
+      "reason": "Returned change",
+      "staff": "TEST",
+      "id": "PC-TEST0002-BBBB",
+      "timestamp": "2026-12-20T05:05:00.000Z"
+    }
+  ],
+  "menuOverrides": {
+    "rice-meals-shanghai-rice": {
+      "prices": {
+        "default": 95
+      }
+    },
+    "milk-tea-okinawa": {
+      "soldOut": true,
+      "prices": {}
+    }
+  }
+}

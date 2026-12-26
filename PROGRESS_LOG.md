@@ -65,6 +65,12 @@
 No items are currently Blocked.
 
 ## Changelog (newest first)
+### [2026-12-24] V2 Module 3: Staff Roles and Invites (Status: Done)
+Files: `db/migrations/003_invites.sql`, `src/lib/{permissions,currentUser,useCan,storage}.js`, `src/lib/server/{errors,guard,invites,staff}.js`, `src/app/api/{staff,invites,me}`, `src/app/{staff,invite}`, `src/app/{menu,report}/page.jsx`, `src/app/layout.jsx`, `src/components/{VoidButton,StorageGuard,AppHeader,AuthForm}.jsx`, `src/proxy.js`, `scripts/apply-module-3.js`, `__tests__`, `e2e/roles.spec.js`
+Summary: Added single-use invite links, staff management and role limits. Voids: owner and cashier. Prices and sold-out: owner.
+Tests: 154 unit and 32 E2E passed in CI; invites and role controls checked by hand.
+Notes / Follow-ups: Void, price and sold-out rules are browser-side until records move to the cloud. Importer and sync queue not started.
+
 ### [2026-12-23] V2 Offline Spike: Work Pages Reload Offline (Status: Done)
 Files: `public/sw.js`, `src/components/ServiceWorker.jsx`, `src/app/manifest.js`, `src/app/layout.jsx`, `e2e/offline.spec.js`
 Summary: Added a service worker that keeps the five work pages and their assets available offline. API and sign-in responses are not cached.

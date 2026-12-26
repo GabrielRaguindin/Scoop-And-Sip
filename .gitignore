@@ -45,3 +45,4 @@ next-env.d.ts
 # patch zips and app backups
 /patches
 scoop-and-sip-*
+!__tests__/fixtures/scoop-and-sip-*
