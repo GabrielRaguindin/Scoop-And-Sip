@@ -48,6 +48,7 @@ export default function AppHeader() {
           <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>{label}</Link>
         ))}
         {allowed('manageStaff') && <Link href="/staff" aria-current={path === '/staff' ? 'page' : undefined}>Staff</Link>}
+        {allowed('restoreData') && [['/history', 'History'], ['/import', 'Import']].map(([href, label]) => <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>{label}</Link>)}
       </nav>
       <div className={styles.account}>
         {user && <><span>{user.name}</span><button onClick={logout}>Log out</button></>}
