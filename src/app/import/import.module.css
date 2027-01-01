@@ -1,0 +1,6 @@
+.page { max-width: 720px; margin: 0 auto; padding: var(--space-3); display: grid; gap: var(--space-3); }
+.page label { display: flex; flex-direction: column; font-weight: 700; }
+.page label.check { flex-direction: row; align-items: center; gap: var(--space-2); }
+.check input { min-height: auto; }
+.day { padding: var(--space-3); border: 2px solid var(--color-secondary); border-radius: var(--radius); background: var(--color-surface); overflow-wrap: anywhere; }
+.bad { color: var(--color-danger); font-weight: 700; }

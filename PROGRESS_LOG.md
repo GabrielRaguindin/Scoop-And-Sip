@@ -65,6 +65,12 @@
 No items are currently Blocked.
 
 ## Changelog (newest first)
+### [2026-12-31] V2 Module 4: V1 Importer and History (Status: Partial)
+Files: `db/migrations/004_records.sql`, `src/lib/importV1.js`, `src/lib/server/importRecords.js`, `src/app/api/{import,history}`, `src/app/{import,history}`, `src/proxy.js`, `src/components/AppHeader.jsx`, `__tests__/{records,importV1,import-api,history-api}.test.js`, `__tests__/fixtures`, `__tests__/migrate.test.js`, `e2e/import.spec.js`, `.gitignore`
+Summary: Added owner-only V1 JSON import with preview, conflict choices and no duplicates on re-import, plus a printable history of imported days.
+Tests: 149 unit and 21 Playwright passed in a sandbox with stand-in V1 pages. Full suite not yet run.
+Notes / Follow-ups: Run CI, migrate production and check real backups against their PDFs. Sync queue not started.
+
 ### [2026-12-24] V2 Module 3: Staff Roles and Invites (Status: Done)
 Files: `db/migrations/003_invites.sql`, `src/lib/{permissions,currentUser,useCan,storage}.js`, `src/lib/server/{errors,guard,invites,staff}.js`, `src/app/api/{staff,invites,me}`, `src/app/{staff,invite}`, `src/app/{menu,report}/page.jsx`, `src/app/layout.jsx`, `src/components/{VoidButton,StorageGuard,AppHeader,AuthForm}.jsx`, `src/proxy.js`, `scripts/apply-module-3.js`, `__tests__`, `e2e/roles.spec.js`
 Summary: Added single-use invite links, staff management and role limits. Voids: owner and cashier. Prices and sold-out: owner.
